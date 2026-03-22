@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Eren Kaya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    html { font-size: 90%; }
+    body { font-family: 'Noto Sans', sans-serif; background: #f8fafc; color: #1e293b; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6366F1; }
+    .bh-inner{max-width:1600px;margin:0 auto;padding-left:1rem;padding-right:1rem}
+    @media(min-width:768px){.bh-inner{padding-left:2rem;padding-right:2rem}}
+    @media(min-width:992px){.bh-inner{padding-left:3.5rem;padding-right:3.5rem}}
+    @media(min-width:1400px){.bh-inner{padding-left:4.5rem;padding-right:4.5rem}}
+
+    /* ── NAV ── */
+    .bh-nav { background: rgba(30,30,46,.96); backdrop-filter: blur(18px); border-bottom: 1px solid #252538; position: sticky; top: 0; z-index: 100; height: 80px; }
+    .bh-logo { font-weight: 900; font-size: 1.5rem; color: #fff; text-decoration: none; }
+    .bh-logo span { color: #6366F1; }
+    .nav-pill-wrap { background: rgba(37,37,56,.8); border-radius: 1.2rem; padding: 6px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-pill-wrap::-webkit-scrollbar { display: none; }
+    .nav-pill { background: transparent; border: none; color: #94a3b8; font-weight: 900; font-size: .85rem; padding: 10px 16px; border-radius: .75rem; white-space: nowrap; transition: all .2s; cursor: pointer; text-decoration: none; display: inline-block; }
+    .nav-pill:hover { color: #fff; background: rgba(100,116,139,.3); }
+    .nav-pill.active { background: linear-gradient(to right, #6366F1, #9333ea); color: #fff; transform: scale(1.05); }
+    .btn-cv { background: linear-gradient(to right, #6366F1, #9333ea); color: #fff; font-weight: 700; font-size: .85rem; padding: 10px 20px; border-radius: .75rem; text-decoration: none; white-space: nowrap; transition: all .2s; box-shadow: 0 4px 14px rgba(99,102,241,.3); }
+    .btn-cv:hover { background: linear-gradient(to right, #818cf8, #a855f7); color: #fff; }
+
+    /* ── FOOTER ── */
+    .bh-footer { background: #1e1e2e; border-top: 1px solid #252538; color: #fff; }
+    .bh-footer a { color: #94a3b8; text-decoration: none; font-weight: 500; font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+    .bh-footer a:hover { color: #818cf8; }
+    .bh-footer .sep { color: #374151; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.92); backdrop-filter: blur(10px); align-items: center; justify-content: center; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-overlay img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 1rem; box-shadow: 0 25px 60px rgba(0,0,0,.5); }
+    .lightbox-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; background: rgba(255,255,255,.2); border: none; border-radius: 50%; color: #fff; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,.35); }
+
+    /* ── HERO ── */
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 999px; border: 1px solid #c7d2fe; background: rgba(238,242,255,.85); font-weight: 700; font-size: .85rem; color: #4338ca; margin-bottom: 1.25rem; }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #6366F1; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+    .hero-title { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; color: #0f172a; }
+    .hero-title .gradient { background: linear-gradient(to right, #6366F1, #9333ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-blob-1 { position: absolute; top: 0; left: 0; width: 240px; height: 240px; background: #c7d2fe; border-radius: 50%; mix-blend-mode: multiply; filter: blur(80px); opacity: .4; pointer-events: none; }
+    .hero-blob-2 { position: absolute; top: 144px; right: 0; width: 240px; height: 240px; background: #e9d5ff; border-radius: 50%; mix-blend-mode: multiply; filter: blur(80px); opacity: .4; pointer-events: none; }
+
+    /* ── BUTTONS ── */
+    .btn-dark { background: #1e1e2e; color: #fff; font-weight: 900; border: none; padding: 12px 24px; border-radius: .75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all .2s; font-size: .9rem; }
+    .btn-dark:hover { background: #4F46E5; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99,102,241,.3); }
+    .btn-outline { background: #fff; border: 2px solid #e2e8f0; color: #334155; font-weight: 700; padding: 12px 24px; border-radius: .75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all .2s; font-size: .9rem; cursor: pointer; }
+    .btn-outline:hover { background: #f8fafc; color: #334155; }
+
+    /* ── CV SECTION ── */
+    .timeline { border-left: 2px solid #e2e8f0; padding-left: 24px; margin-left: 16px; }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-dot { position: absolute; left: -37px; top: 6px; width: 16px; height: 16px; border-radius: 50%; outline: 4px solid #f8fafc; transition: transform .2s; }
+    .timeline-item:hover .timeline-dot { transform: scale(1.25); }
+
+    /* ── SKILL TAGS ── */
+    .tag-indigo { background: #eef2ff; color: #4338ca; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: .6rem; display: inline-block; }
+    .tag-purple { background: #faf5ff; color: #7e22ce; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: .6rem; display: inline-block; }
+    .tag-slate  { background: #f1f5f9; color: #475569; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: .6rem; display: inline-block; }
+
+    /* ── SKILLS CARD ── */
+    .skills-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 2rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    @media (min-width: 992px) { .skills-card { position: sticky; top: 7rem; } }
+
+    /* ── IMG ZOOM ── */
+    .img-zoom-wrap { position: relative; overflow: hidden; border-radius: 1rem; cursor: zoom-in; border: 1px solid #e2e8f0; background: #f1f5f9; }
+    .img-zoom-wrap img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .3s; display: block; }
+    .img-zoom-wrap:hover img { transform: scale(1.02); }
+    .img-zoom-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: transparent; transition: background .2s; }
+    .img-zoom-wrap:hover .img-zoom-icon { background: rgba(0,0,0,.1); }
+    .zoom-btn { opacity: 0; background: rgba(255,255,255,.9); border-radius: 50%; padding: 8px; display: flex; transition: opacity .2s; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .img-zoom-wrap:hover .zoom-btn { opacity: 1; }
+    .img-caption { position: absolute; bottom: 0; width: 100%; background: rgba(30,30,46,.9); padding: 10px 12px; }
+    .img-caption span { color: #fff; font-weight: 700; font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="Vue agrandie" onclick="event.stopPropagation()"/>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav class="bh-nav">
+  <div class="bh-inner d-flex align-items-center justify-content-between h-100">
+    
+    <div class="nav-pill-wrap">
+      <a href="index.html"   class="nav-pill active">accueil</a>
+      <a href="stages.html"  class="nav-pill">stages</a>
+      <a href="projets.html" class="nav-pill">projets &amp; certifs</a>
+      <a href="veille.html"  class="nav-pill">veille</a>
+    </div>
+    <a href="CV.pdf" download class="btn-cv d-none d-lg-flex align-items-center gap-2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+      Telecharger CV
+    </a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="bh-inner py-5">
+
+  <!-- HERO -->
+  <section class="position-relative overflow-hidden pt-4 pt-md-5 mb-5">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="position-relative" style="z-index:1">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Disponible pour une alternance (Septembre 2026)
+      </div>
+      <h1 class="hero-title mb-4">
+        Apprenti en<br>
+        <span class="gradient">Cybersecurite &amp; Cloud</span>
+      </h1>
+      <p class="text-secondary fs-6 mb-4" style="max-width:600px;line-height:1.75">
+        <strong class="text-dark">Eren Kaya</strong> · Etudiant en
+        <span class="fw-bold text-decoration-underline" style="text-decoration-color:#6366F1;text-underline-offset:3px">BTS SIO SLAM</span>.
+        Passionne par le developpement, le Cloud et la Cybersecurite. Je tire parti de mon background en programmation pour apprehender les enjeux du DevSecOps et de la securisation des applications.
+      </p>
+      <a href="stages.html" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Voir mon parcours
+      </a>
+      <a href="https://github.com/rnk450" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3c3 0 6-2 6-7a5 5 0 0 0-1.4-3.6 5 5 0 0 0-.1-3.6s-1.1-.3-3.5 1.3a12.8 12.8 0 0 0-6 0C6.1 2.7 5 3 5 3a5 5 0 0 0-.1 3.6A5 5 0 0 0 3.5 10c0 5 3 7 6 7a4.8 4.8 0 0 0-1.2 3v4"/><path d="M5 19l-2-2-3-1"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/kayaeren1/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section class="pt-4 border-top">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-5">
+      <div>
+        <h2 class="fw-black fs-3 mb-1 d-flex align-items-center gap-2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Mon Curriculum Vitae
+        </h2>
+        <p class="text-secondary mb-0">Apercu detaille de mon parcours et de mes competences.</p>
+      </div>
+      <a href="CV.pdf" download class="btn-dark flex-shrink-0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Telecharger mon CV
+      </a>
+    </div>
+
+    <div class="row g-5">
+      <!-- col gauche -->
+      <div class="col-lg-8">
+
+        <!-- Experiences -->
+        <h3 class="fw-black fs-4 mb-4 d-flex align-items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Experiences Professionnelles
+        </h3>
+        <div class="timeline mb-5">
+          <div class="timeline-item">
+            <span class="timeline-dot" style="background:#6366F1"></span>
+            <h4 class="fw-bold fs-5 mb-1">Technicien Informatique (Stage 2A)</h4>
+            <h5 class="fw-bold mb-2" style="color:#4F46E5;font-size:.95rem">CG Academy · Janvier - Fevrier 2026</h5>
+            <p class="text-secondary mb-2" style="font-size:.95rem">Refonte complete du site internet pour moderniser l'interface et la navigation. Maintenance du parc informatique et resolution des incidents materiels et logiciels.</p>
+            <a href="stages.html" class="fw-bold text-decoration-none d-inline-flex align-items-center gap-1" style="color:#4F46E5;font-size:.85rem">
+              Voir le detail
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" style="background:#a855f7"></span>
+            <h4 class="fw-bold fs-5 mb-1">Technicien Informatique (Stage 1A)</h4>
+            <h5 class="fw-bold mb-2" style="color:#9333ea;font-size:.95rem">L'Aiguille Magique · Mai - Juin 2025</h5>
+            <p class="text-secondary mb-2" style="font-size:.95rem">Developpement d'un outil Python pour generer des factures sous format PDF. Creation d'une base de donnees pour les commandes clients.</p>
+            <a href="stages.html" class="fw-bold text-decoration-none d-inline-flex align-items-center gap-1" style="color:#9333ea;font-size:.85rem">
+              Voir le detail
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Formations -->
+        <h3 class="fw-black fs-4 mb-4 d-flex align-items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Formations &amp; Diplomes
+        </h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot" style="background:#1e1e2e"></span>
+            <h4 class="fw-bold fs-5 mb-1">BTS SIO option SLAM</h4>
+            <h5 class="fw-bold text-secondary mb-2" style="font-size:.95rem">2024 - 2026</h5>
+            <p class="text-secondary" style="font-size:.95rem">Specialisation en Solutions Logicielles et Applications Metiers. Developpement logiciel, architecture MVC, BDD, cybersecurite.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" style="background:#cbd5e1"></span>
+            <h4 class="fw-bold fs-5 mb-1">Baccalaureat General</h4>
+            <h5 class="fw-bold text-secondary mb-2" style="font-size:.95rem">2024</h5>
+            <p class="text-secondary" style="font-size:.95rem">Specialites Physique-Chimie et Sciences de l'Ingenieur.</p>
+          </div>
+        </div>
+
+      </div><!-- /col gauche -->
+
+      <!-- Competences -->
+      <div class="col-lg-4">
+        <div class="skills-card">
+          <h3 class="fw-black fs-4 mb-4 d-flex align-items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            Competences
+          </h3>
+          <div class="mb-4">
+            <p class="text-uppercase fw-black mb-2" style="font-size:.7rem;color:#94a3b8;letter-spacing:.1em">Developpement</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-indigo">PHP</span><span class="tag-indigo">C#</span><span class="tag-indigo">Python</span><span class="tag-indigo">HTML/CSS</span><span class="tag-indigo">SQL</span>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="text-uppercase fw-black mb-2" style="font-size:.7rem;color:#94a3b8;letter-spacing:.1em">Infra &amp; Cyber</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-purple">WireShark</span><span class="tag-purple">Nmap</span><span class="tag-purple">FileZilla</span><span class="tag-purple">VM</span>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="text-uppercase fw-black mb-2" style="font-size:.7rem;color:#94a3b8;letter-spacing:.1em">Systemes &amp; Outils</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-slate">Windows</span><span class="tag-slate">Linux</span><span class="tag-slate">Visual Studio</span><span class="tag-slate">VS Code</span><span class="tag-slate">GitHub</span>
+            </div>
+          </div>
+          <div class="pt-3" style="border-top:1px solid #f1f5f9">
+            <p class="text-uppercase fw-black mb-3" style="font-size:.7rem;color:#94a3b8;letter-spacing:.1em">Langues &amp; Soft Skills</p>
+            <ul class="list-unstyled mb-0" style="font-size:.9rem">
+              <li class="d-flex align-items-center gap-2 mb-2 text-secondary fw-500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Francais (Langue maternelle)
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-2 text-secondary fw-500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Anglais (Niveau B2)
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-2 text-secondary fw-500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Turc (Niveau B2)
+              </li>
+              <li class="d-flex align-items-center gap-2 text-secondary fw-500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Polyvalence &amp; Autonomie
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="bh-footer mt-5">
+  <div class="bh-inner py-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+    <p class="mb-0 fw-bold text-uppercase small" style="color:#94a3b8;letter-spacing:.1em">Eren Kaya · 2026 · BTS SIO SLAM</p>
+    <div class="d-flex flex-column flex-sm-row align-items-center gap-3" style="color:#94a3b8;font-size:.85rem">
+      <a href="mailto:erenkaya@outlook.fr">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        erenkaya@outlook.fr
+      </a>
+      <span class="sep d-none d-sm-block">·</span>
+      <span class="d-flex align-items-center gap-2 fw-500">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.39 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        07 66 06 99 49
+      </span>
+      <span class="sep d-none d-sm-block">·</span>
+      <span class="d-flex align-items-center gap-2 fw-500">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Limeil-Brevannes, France
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightbox-img').src = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
